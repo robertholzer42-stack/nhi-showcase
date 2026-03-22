@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bob Holzer | Next Horizon Innovations</title>
 <meta name="description" content="Bob Holzer - Healthcare IT strategist, innovation leader, and founder of Next Horizon Innovations. 30+ years in technology strategy, enterprise architecture, and emerging tech.">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
 
@@ -21,6 +22,8 @@
   --teal-glow: #2abfa6;
   --warm: #c9a227;
   --warm-glow: #e0b830;
+  --purple: #6b5bd6;
+  --purple-glow: #8878e8;
   --text-primary: #e8ecf2;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
@@ -30,7 +33,6 @@
 }
 
 html { scroll-behavior: smooth; }
-
 body {
   font-family: 'Inter', -apple-system, sans-serif;
   background: var(--navy);
@@ -50,10 +52,7 @@ body {
   transform: translateY(32px);
   transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.reveal.visible { opacity: 1; transform: translateY(0); }
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
 .reveal-delay-3 { transition-delay: 0.3s; }
@@ -103,6 +102,7 @@ nav .container { display: flex; justify-content: space-between; align-items: cen
   background-size: 80px 80px;
 }
 .hero-content { position: relative; z-index: 1; }
+
 .hero-label {
   display: inline-flex; align-items: center; gap: 8px;
   font-family: 'JetBrains Mono', monospace; font-size: 12px;
@@ -117,6 +117,7 @@ nav .container { display: flex; justify-content: space-between; align-items: cen
   0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(26,154,133,0.4); }
   50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(26,154,133,0); }
 }
+
 .hero h1 {
   font-family: 'Instrument Serif', serif;
   font-size: clamp(42px, 6vw, 72px);
@@ -177,24 +178,21 @@ section { padding: 100px 0; }
   font-size: 13px; color: var(--text-muted);
   padding-top: 4px;
 }
-.timeline-role {
-  font-size: 18px; font-weight: 600;
-  color: var(--text-primary); margin-bottom: 4px;
-}
+.timeline-role { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
 .timeline-org { font-size: 14px; color: var(--accent); margin-bottom: 12px; }
-.timeline-desc {
-  font-size: 14px; color: var(--text-secondary); line-height: 1.7;
-}
+.timeline-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
 
 /* ========== VENTURES ========== */
 .ventures-section { background: var(--navy-mid); }
-.venture-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.venture-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 48px; }
 .venture-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px; padding: 36px;
   transition: border-color 0.3s, transform 0.3s;
   position: relative; overflow: hidden;
+  text-decoration: none; color: inherit;
+  display: block;
 }
 .venture-card:hover {
   border-color: var(--border-hover);
@@ -204,12 +202,10 @@ section { padding: 100px 0; }
   content: ''; position: absolute; top: 0; left: 0; right: 0;
   height: 2px;
 }
-.venture-card.synth::before {
-  background: linear-gradient(90deg, var(--accent), var(--teal));
-}
-.venture-card.halo::before {
-  background: linear-gradient(90deg, var(--warm), var(--warm-glow));
-}
+.venture-card.synth::before { background: linear-gradient(90deg, var(--accent), var(--teal)); }
+.venture-card.halo::before { background: linear-gradient(90deg, var(--warm), var(--warm-glow)); }
+.venture-card.platform::before { background: linear-gradient(90deg, var(--purple), var(--purple-glow)); }
+
 .venture-icon {
   width: 44px; height: 44px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
@@ -217,19 +213,16 @@ section { padding: 100px 0; }
 }
 .venture-card.synth .venture-icon { background: rgba(61,133,198,0.12); }
 .venture-card.halo .venture-icon { background: rgba(201,162,39,0.12); }
-.venture-name {
-  font-size: 20px; font-weight: 600; margin-bottom: 4px;
-}
+.venture-card.platform .venture-icon { background: rgba(107,91,214,0.12); }
+
+.venture-name { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
 .venture-subtitle {
   font-family: 'JetBrains Mono', monospace;
   font-size: 11px; color: var(--text-muted);
   text-transform: uppercase; letter-spacing: 0.06em;
   margin-bottom: 16px;
 }
-.venture-desc {
-  font-size: 14px; color: var(--text-secondary); line-height: 1.7;
-  margin-bottom: 20px;
-}
+.venture-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 20px; }
 .venture-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .venture-tag {
   font-size: 11px; font-weight: 500;
@@ -238,6 +231,13 @@ section { padding: 100px 0; }
   color: var(--text-muted);
   border: 1px solid var(--border);
 }
+.venture-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 20px; font-size: 13px; font-weight: 500;
+  text-decoration: none; transition: gap 0.2s;
+}
+.venture-card.platform .venture-link { color: var(--purple-glow); }
+.venture-card:hover .venture-link { gap: 10px; }
 
 /* ========== COMPETENCIES ========== */
 .competency-grid {
@@ -250,15 +250,9 @@ section { padding: 100px 0; }
   transition: border-color 0.3s;
 }
 .competency-card:hover { border-color: var(--border-hover); }
-.competency-card h3 {
-  font-size: 15px; font-weight: 600; margin-bottom: 8px;
-}
-.competency-card p {
-  font-size: 13px; color: var(--text-secondary); line-height: 1.65;
-}
-.competency-accent {
-  width: 24px; height: 2px; margin-bottom: 16px;
-}
+.competency-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.competency-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+.competency-accent { width: 24px; height: 2px; margin-bottom: 16px; }
 .ca-blue { background: var(--accent); }
 .ca-teal { background: var(--teal); }
 .ca-warm { background: var(--warm); }
@@ -278,12 +272,8 @@ section { padding: 100px 0; }
   font-size: 32px; font-weight: 500; color: var(--accent);
   margin-bottom: 12px; opacity: 0.5;
 }
-.philosophy-item h3 {
-  font-size: 17px; font-weight: 600; margin-bottom: 10px;
-}
-.philosophy-item p {
-  font-size: 14px; color: var(--text-secondary); line-height: 1.7;
-}
+.philosophy-item h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+.philosophy-item p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
 
 /* ========== CONNECT ========== */
 .connect-section { text-align: center; padding: 120px 0; }
@@ -296,9 +286,7 @@ section { padding: 100px 0; }
   font-size: 14px; font-weight: 500; text-decoration: none;
   transition: all 0.2s;
 }
-.connect-link.primary {
-  background: var(--accent); color: white;
-}
+.connect-link.primary { background: var(--accent); color: white; }
 .connect-link.primary:hover { background: var(--accent-glow); transform: translateY(-1px); }
 .connect-link.secondary {
   background: var(--surface); color: var(--text-primary);
@@ -307,25 +295,20 @@ section { padding: 100px 0; }
 .connect-link.secondary:hover { border-color: var(--border-hover); transform: translateY(-1px); }
 
 /* ========== FOOTER ========== */
-footer {
-  padding: 32px 0;
-  border-top: 1px solid var(--border);
-  text-align: center;
-}
-footer p {
-  font-size: 12px; color: var(--text-muted);
-}
+footer { padding: 32px 0; border-top: 1px solid var(--border); text-align: center; }
+footer p { font-size: 12px; color: var(--text-muted); }
 
 /* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .venture-cards { grid-template-columns: 1fr; }
+}
 @media (max-width: 768px) {
   .hero-stats { flex-direction: column; gap: 24px; }
   .timeline-item { grid-template-columns: 1fr; gap: 8px; }
-  .venture-cards { grid-template-columns: 1fr; }
   .competency-grid { grid-template-columns: 1fr; }
   .philosophy-grid { grid-template-columns: 1fr; gap: 32px; }
   .nav-links { display: none; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-label .dot { animation: none; }
@@ -376,7 +359,7 @@ footer p {
           <div class="label">Teams Built from Scratch</div>
         </div>
         <div class="hero-stat">
-          <div class="number">2</div>
+          <div class="number">3</div>
           <div class="label">Active Ventures</div>
         </div>
       </div>
@@ -403,8 +386,9 @@ footer p {
           <div class="timeline-org">Next Horizon Innovations LLC</div>
           <div class="timeline-desc">
             Started my own LLC to build products in healthcare, AI, and emerging tech.
-            Two ventures in progress: a synthetic healthcare data platform and a
-            patented safety lighting device. Different problems, same builder instinct.
+            Three ventures in progress: a synthetic healthcare data platform, a patented safety
+            lighting device, and an open-source AI-powered innovation platform. Different problems,
+            same builder instinct.
           </div>
         </div>
       </div>
@@ -470,10 +454,11 @@ footer p {
       <h2 class="section-title">What I'm building now</h2>
       <p class="section-desc">
         Taking 30 years of enterprise experience and putting it into products
-        that solve real problems in healthcare and personal safety.
+        that solve real problems in healthcare, personal safety, and enterprise innovation.
       </p>
     </div>
     <div class="venture-cards">
+
       <div class="venture-card synth reveal reveal-delay-1">
         <div class="venture-icon">&#x1F9EC;</div>
         <div class="venture-name">SynthData Sandbox</div>
@@ -493,6 +478,7 @@ footer p {
           <span class="venture-tag">Docker-First</span>
         </div>
       </div>
+
       <div class="venture-card halo reveal reveal-delay-2">
         <div class="venture-icon">&#x1F4A1;</div>
         <div class="venture-name">Light Halo</div>
@@ -512,6 +498,30 @@ footer p {
           <span class="venture-tag">Field Tested</span>
         </div>
       </div>
+
+      <div class="venture-card platform reveal reveal-delay-3">
+        <div class="venture-icon">&#x1F916;</div>
+        <div class="venture-name">Applied Innovation Platform</div>
+        <div class="venture-subtitle">13-Agent AI Innovation System</div>
+        <div class="venture-desc">
+          An open-source AI platform with 13 specialized agents that apply Future Thinking,
+          Design Thinking, and Systems Thinking together inside Claude. Built from years of
+          running enterprise innovation. No infrastructure required. Free to use.
+          A full coordinated engagement from intake to board-ready deliverable in days, not months.
+        </div>
+        <div class="venture-tags">
+          <span class="venture-tag">13 Agents</span>
+          <span class="venture-tag">Open Source</span>
+          <span class="venture-tag">Built in Claude</span>
+          <span class="venture-tag">DVFA Scoring</span>
+          <span class="venture-tag">IFTF Foresight</span>
+        </div>
+        <a href="platform.html" class="venture-link">
+          Explore the platform
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
     </div>
   </div>
 </section>
@@ -623,6 +633,10 @@ footer p {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         Website
       </a>
+      <a href="https://github.com/robertholzer42-stack/applied-innovation-platform" target="_blank" rel="noopener" class="connect-link secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
     </div>
   </div>
 </section>
@@ -661,5 +675,6 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   });
 });
 </script>
+
 </body>
 </html>
